@@ -1,49 +1,55 @@
-const db = require("../../db/mysql");
-
 const tablaCharacters = "marvelcharacters";
 const tablaComics = "marvelcomics";
 
-// Función para los personajes
-function alldata() {
-  return db.alldata(tablaCharacters);
-}
+module.exports = function (dbInyected) {
+  let db = dbInyected;
 
-function onedata(characterid) {
-  return db.onedata(tablaCharacters, characterid);
-}
+  if (!db) {
+    db = require("../../db/mysql");
+  }
 
-function deletedata(body) {
-  return db.deletedata(tablaCharacters, body);
-}
+  // Función para los personajes
+  function alldata() {
+    return db.alldata(tablaCharacters);
+  }
 
-function addata(body) {
-  return db.addata(tablaCharacters, body);
-}
+  function onedata(characterid) {
+    return db.onedata(tablaCharacters, characterid);
+  }
 
-//Función para los cómics
-function allcomics() {
-  return db.allcomics(tablaComics);
-}
+  function deletedata(body) {
+    return db.deletedata(tablaCharacters, body);
+  }
 
-function onedatacomic(idcomic) {
-  return db.onedatacomic(tablaComics, idcomic);
-}
+  function addata(body) {
+    return db.addata(tablaCharacters, body);
+  }
 
-function deletecomic(body) {
-  return db.deletecomic(tablaComics, body);
-}
+  //Función para los cómics
+  function allcomics() {
+    return db.allcomics(tablaComics);
+  }
 
-function addcomic(body) {
-  return db.addcomic(tablaComics, body);
-}
+  function onedatacomic(idcomic) {
+    return db.onedatacomic(tablaComics, idcomic);
+  }
 
-module.exports = {
-  alldata,
-  allcomics,
-  onedata,
-  onedatacomic,
-  deletedata,
-  deletecomic,
-  addata,
-  addcomic,
+  function deletecomic(body) {
+    return db.deletecomic(tablaComics, body);
+  }
+
+  function addcomic(body) {
+    return db.addcomic(tablaComics, body);
+  }
+
+  return {
+    alldata,
+    allcomics,
+    onedata,
+    onedatacomic,
+    deletedata,
+    deletecomic,
+    addata,
+    addcomic,
+  };
 };

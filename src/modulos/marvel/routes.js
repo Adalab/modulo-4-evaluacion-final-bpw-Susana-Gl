@@ -1,7 +1,7 @@
 const express = require("express");
 
 const responses = require("../../red/response");
-const control = require("./control");
+const control = require("./index");
 
 const router = express.Router();
 
